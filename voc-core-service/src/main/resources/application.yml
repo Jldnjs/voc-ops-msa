@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  # 1. Java 21 가상 스레드(Virtual Threads) 활성화 치트키!
+  threads:
+    virtual:
+      enabled: true
+
+  # 2. 도커로 띄운 MySQL 진짜 창고 연결 세팅
+  datasource:
+    url: jdbc:mysql://localhost:3306/voc_db?serverTimezone=Asia/Seoul&characterEncoding=UTF-8&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # 3. JPA/Hibernate 설정 (자바 객체를 보고 테이블을 자동으로 새로고침해 줌)
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # 4. 도커로 띄운 카프카 단톡방 연결 세팅
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: voc-core-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
