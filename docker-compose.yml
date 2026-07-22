@@ -1,18 +1,18 @@
 services:
-  # 1. 메인 데이터베이스: MySQL (포트 3306)
-  mysql:
-    image: mysql:8.0
-    container_name: voc-mysql
+  # 1. 메인 데이터베이스: POSTGRES (포트 5432)
+  voc-postgres:
+    image: postgres:16
+    container_name: voc-postgres
     ports:
-      - "3306:3306"
+      - "5433:5432"
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: voc_db
+      POSTGRES_USER: helpdesk
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: vocdb
     volumes:
-      - mysql_data:/var/lib/mysql
-    restart: always
+      - ./postgres_data:/var/lib/postgresql/data
 
-  # 2. 메시지 큐: 카프카 공식 이미지 (포트 9092) - 비트나미 억까 원천 차단
+  # 2. 메시지 큐: 카프카 공식 이미지 (포트 9092)
   kafka:
     image: apache/kafka:3.7.0
     container_name: voc-kafka
