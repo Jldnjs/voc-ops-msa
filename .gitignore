@@ -42,3 +42,29 @@ yarn-error.log*
 # === OS 시스템 파일 ===
 .DS_Store
 Thumbs.db
+
+# === Docker / DB 데이터 볼륨 (절대 커밋 금지!) ===
+postgres_data/
+mysql_data/
+mongo_data/
+redis_data/
+data/
+volumes/
+
+# === 로그 파일 ===
+*.log
+logs/
+
+# === 인증서 / 키 / 시크릿 ===
+*.key
+*.pem
+*.crt
+*.cert
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.token
+*.secret
+secrets/
+.secrets
