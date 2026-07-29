@@ -1,6 +1,7 @@
 package com.jldnjs.voccoreservice.product.model;
 
 import com.jldnjs.voccoreservice.global.config.BaseTimeEntity;
+import com.jldnjs.voccoreservice.product.dto.ProductDTO;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -28,5 +29,21 @@ public class Product extends BaseTimeEntity {
 
     @Column(nullable = false)
     private double price;
+
+    @Column(length = 20)
+    private String color;
+
+    @Column(length = 20)
+    private String productCode;
+
+    public Product(ProductDTO.SaveProduct req){
+        this.productName = req.productName();
+        this.categoryCode = req.categoryCode();
+        this.brandCode = req.brandCode();
+        this.brandName = req.brandName();
+        this.price = req.price();
+        this.color = req.color();
+        this.productCode = req.productCode();
+    }
 
 }

@@ -52,7 +52,4 @@ public class UserService {
         User user = userRepository.findById(memberNo).orElseThrow(() -> new IllegalArgumentException("존재하지 않는 회원입니다."));
         return UserProfileRequest.UserResponse.from(user);
     }
-
-
-
 }

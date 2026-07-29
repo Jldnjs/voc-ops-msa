@@ -1,6 +1,7 @@
 package com.jldnjs.voccoreservice.ticket.model;
 
 import com.jldnjs.voccoreservice.global.config.BaseTimeEntity;
+import com.jldnjs.voccoreservice.ticket.dto.TicketDTO;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -25,4 +26,16 @@ public class Ticket extends BaseTimeEntity {
 
     @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
+
+    public Ticket(TicketDTO.SaveTicket req){
+        this.memberNo = req.memberNo();
+        this.orderNo = req.orderNo();
+        this.status = req.status();
+        this.content = req.content();
+    }
+
+    public void updateTicket(TicketDTO.SaveTicket req){
+        this.memberNo = req.memberNo();
+    }
+
 }
