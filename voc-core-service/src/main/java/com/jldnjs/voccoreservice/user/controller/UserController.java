@@ -35,8 +35,8 @@ public class UserController {
 
     }
 
-    @GetMapping("/getInfo")
-    public ResponseEntity<UserProfileRequest.UserResponse> getInfo(@RequestAttribute Long memberNo){
+    @GetMapping("/{memberNo}")
+    public ResponseEntity<UserProfileRequest.UserResponse> getInfo(@PathVariable Long memberNo){
         return ResponseEntity.ok(userService.getProfile(memberNo));
     }
 
