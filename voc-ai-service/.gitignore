@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# 가상환경
+venv/
+.env
+
+# ChromaDB 벡터 저장소 (로컬 데이터, Git에 올리지 않음)
+../chroma_storage/
+chroma_storage/
+
+# 임시 파일
+check_chroma.py
+*.tmp
+
+# IDE
+.idea/
+.vscode/
+
+# 업로드 임시 폴더
+upload/
