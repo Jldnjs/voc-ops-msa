@@ -2,6 +2,8 @@ package com.jldnjs.voccoreservice.order.dto;
 
 import com.jldnjs.voccoreservice.order.model.Order;
 
+import java.time.LocalDateTime;
+
 public class OrderDTO {
 
     public record OrderInfo(
@@ -21,7 +23,8 @@ public class OrderDTO {
         String status,
         String payMethod,
         Double totalPrice,
-        Double discountPrice
+        Double discountPrice,
+        LocalDateTime createAt
     ){
         public static GetOrderInfo from(Order order){
             return new GetOrderInfo(
@@ -31,7 +34,8 @@ public class OrderDTO {
                     order.getStatus(),
                     order.getPayMethod(),
                     order.getTotalPrice(),
-                    order.getDiscountPrice()
+                    order.getDiscountPrice(),
+                    order.getCreatedAt()
             );
         }
     }

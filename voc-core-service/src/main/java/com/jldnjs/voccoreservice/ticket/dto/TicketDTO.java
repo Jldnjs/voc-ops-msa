@@ -14,6 +14,16 @@ public class TicketDTO {
             String content
     ){}
 
+    // 티켓 저장 후 AI 응답을 포함한 최종 응답
+    public record SaveTicketResponse(
+            Long ticketId,
+            Long memberNo,
+            Long orderNo,
+            String content,
+            String gubun,    // AI 분류: 환불 / 교환 / 배송 / 기타
+            String message   // LLM 생성 답변
+    ){}
+
     public record UpdateTicket(
             String status
     ){}

@@ -15,11 +15,9 @@ public class TicketController {
     private final TicketService ticketService;
 
     @PostMapping("/saveTicket")
-    public ResponseEntity<TicketDTO.GetTicket> saveTicket(@RequestBody TicketDTO.SaveTicket req){
-        Long ticketId = ticketService.saveTicket(req);
-        TicketDTO.GetTicket ticketInfo = ticketService.getTicket(ticketId);
-        return ResponseEntity.ok(ticketInfo);
+    public ResponseEntity<TicketDTO.SaveTicketResponse> saveTicket(@RequestBody TicketDTO.SaveTicket req){
+        TicketDTO.SaveTicketResponse response = ticketService.saveTicket(req);
+        return ResponseEntity.ok(response);
     }
-
 
 }
